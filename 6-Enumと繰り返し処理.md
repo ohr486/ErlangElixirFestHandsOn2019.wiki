@@ -47,3 +47,18 @@ iex(3)> Enum.map(1..10, fn(_) -> Lesson.sleep_rand(1000) end)
 [38, 862, 301, 257, 896, 921, 139, 944, 572, 557]
 iex(4)>
 ```
+
+## 6-4. n回sleep_randを繰り返す
+
+任意の回数だけ``sleep_rand(1000)``を繰り返す関数を``exec_seq``として[lib/lesson.ex](https://github.com/ohr486/ErlangElixirFestHandsOn2019/blob/master/lesson/lib/lesson.ex)に実装すると以下の様になります。
+
+```
+  # 6-4
+  # n回、sleep_rand(1000)を繰り返す
+  def exec_seq(n) do
+    IO.puts "=== 開始: #{n}回rand_sleepを繰り返す ==="
+    result = Enum.map(1 .. n, fn(_) -> sleep_rand(1000) end)
+    IO.puts "=== 終了: #{n}回rand_sleepを繰り返す ==="
+    result
+  end
+```
