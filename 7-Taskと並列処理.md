@@ -46,7 +46,7 @@ Erlang/OTP 22 [erts-10.4] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads
 Compiling 1 file (.ex)
 Interactive Elixir (1.8.2) - press Ctrl+C to exit (type h() ENTER for help)
 
-iex(1)> Enum.map(1..10, fn(_) -> Task.async(Lesson, :sleep_rand, [1000]) end)
+iex(1)> list = Enum.map(1..10, fn(_) -> Task.async(Lesson, :sleep_rand, [1000]) end)
 [
   %Task{
     owner: #PID<0.145.0>,
@@ -62,3 +62,16 @@ iex(1)> Enum.map(1..10, fn(_) -> Task.async(Lesson, :sleep_rand, [1000]) end)
 ]
 iex(2)>
 ```
+
+### (2) Task.awaitの適用
+
+(1)のリスト``list``のそれぞれの要素(タスクディスクリプタ)に対して、``Task.await``を適用すると、
+
+```
+iex(2)> Enum.map(list, fn(d) -> Task.await(d) end)
+[195, 830, 941, 69, 433, 207, 897, 778, 169, 118]
+iex(3)
+```
+
+となり、``sleep_rand(1000)``を10回実行した結果が得られます。
+
