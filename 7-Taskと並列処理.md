@@ -34,3 +34,31 @@ iex(3)>
 (1) ``sleep_rand(1000)``を実行するタスクディスクリプタのリストを作成する
 
 (2) (1)のタスクディスクリプタのリストのそれぞれの要素に対して、``Task.await``を適用して結果のリストを取得する
+
+### (1) タスクディスクリプタのリスト
+
+10個のタスクディスクリプタのリストは以下の様に生成できます
+
+```
+$ iex -S mix
+Erlang/OTP 22 [erts-10.4] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [hipe]
+
+Compiling 1 file (.ex)
+Interactive Elixir (1.8.2) - press Ctrl+C to exit (type h() ENTER for help)
+
+iex(1)> Enum.map(1..10, fn(_) -> Task.async(Lesson, :sleep_rand, [1000]) end)
+[
+  %Task{
+    owner: #PID<0.145.0>,
+    pid: #PID<0.150.0>,
+    ref: #Reference<0.1889847915.1488977924.159955>
+  },
+  〜略〜
+  %Task{
+    owner: #PID<0.145.0>,
+    pid: #PID<0.159.0>,
+    ref: #Reference<0.1889847915.1488977923.159440>
+  }
+]
+iex(2)>
+```
