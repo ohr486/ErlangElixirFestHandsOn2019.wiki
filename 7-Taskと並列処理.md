@@ -75,3 +75,18 @@ iex(3)
 
 となり、``sleep_rand(1000)``を10回実行した結果が得られます。
 
+## 7-4. exec_palの実装
+
+任意の回数だけ``sleep_rand(1000)``を並列実行する関数を``exec_pal``として[lib/lesson.ex](https://github.com/ohr486/ErlangElixirFestHandsOn2019/blob/master/lesson/lib/lesson.ex)に実装すると以下の様になります。
+
+```
+  # 7-4
+  # n回、sleep_rand(1000)を並列に実行する
+  def exec_pal(n) do
+    IO.puts "=== 開始: #{n}回rand_sleepを繰り返す(並列) ==="
+    list = Enum.map(1..n, fn(_) -> Task.async(Lesson, :sleep_rand, [1000]) end)
+    result = Enum.map(list, fn(d) -> Task.await(d) end)
+    IO.puts "=== 終了: #{n}回rand_sleepを繰り返す(並列) ==="
+    result
+  end
+```
