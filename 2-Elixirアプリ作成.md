@@ -1,1 +1,51 @@
-# 2-1. mixコマンド
+# 2-1. elixirのプロジェクト
+
+elixirはプロジェクトという単位でプログラム・アプリを管理します。 プロジェクトの作成・実行・管理を行う為、elixirはmixという便利なツールを提供します。
+
+## mix
+
+mixはelixirのタスクランナー、プロジェクト管理を行うツールです。 Rubyを知っている人は、rakeとgemとbundlerを合わせたようなものだと思うと理解しやすいかもしれません。
+
+mixでできることは、``mix help``で確認することができます。
+
+```
+# mix help
+mix                   # Runs the default task (current: "mix run")
+mix app.start         # Starts all registered apps
+mix app.tree          # Prints the application tree
+mix archive           # Lists installed archives
+mix archive.build     # Archives this project into a .ez file
+mix archive.install   # Installs an archive locally
+mix archive.uninstall # Uninstalls archives
+〜略〜
+#
+```
+
+## プロジェクトの作成
+
+elixirのアプリをは、``mix new (プロジェクト名)`` を実行して作成します。
+
+```
+$ mix new myprj
+* creating README.md
+* creating .formatter.exs
+* creating .gitignore
+* creating mix.exs
+* creating config
+* creating config/config.exs
+* creating lib
+* creating lib/myprj.ex
+* creating test
+* creating test/test_helper.exs
+* creating test/myprj_test.exs
+
+Your Mix project was created successfully.
+You can use "mix" to compile it, test it, and more:
+
+    cd myprj
+    mix test
+
+Run "mix help" for more commands.
+$
+```
+
