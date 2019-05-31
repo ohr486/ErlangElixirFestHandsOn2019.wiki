@@ -70,3 +70,30 @@ elixirアプリは、アプリの実行に必要な依存ライブラリを以�
 * ``mix deps.get``でライブラリをダウンロード
 * ``iex -S mix``でライブラリをロードした状態でREPLを起動
 
+## 2-4. ハンズオンプロジェクトの作成
+
+それでは、lessonという名前で、ハンズオンで作成するプロジェクトを作成してください。
+
+```
+$ mix new lesson
+* creating README.md
+* creating .formatter.exs
+* creating .gitignore
+* creating mix.exs
+* creating config
+* creating config/config.exs
+* creating lib
+* creating lib/lesson.ex
+* creating test
+* creating test/test_helper.exs
+* creating test/lesson_test.exs
+
+Your Mix project was created successfully.
+You can use "mix" to compile it, test it, and more:
+
+    cd lesson
+    mix test
+
+Run "mix help" for more commands.
+$
+```
