@@ -24,11 +24,26 @@ iex(2)>
 
 ## 6-3. sleep_randの繰り返し処理
 
-お題「(2) sleep_randの処理を10回実行する」を考えてみます。
+お題「(2) sleep_rand(1000)の処理を10回実行する」を考えてみます。
 
 10回の繰り返し処理をEnumで表現すると、``Enum.(10個の要素を持つリスト, sleep_rand(1000)の処理を行う無名関数)``とすれば、sleepした時間の数字のリストを返すことができます。
 
 Elixirで1から10までのリストを表現する際、``1 .. 10``とする事で1から10までのリスト``[1,2,3,4,5,6,7,8,9,10]``の意味になります。
 
-``sleep_randの処理を行う無名関数``は、任意の引数をとって``sleep_rand``を実行するように、``fun(_) -> Lesson.sleep_rand(1000) end``と記載できます。
+``sleep_randの処理を行う無名関数``は、任意の引数をとって``sleep_rand``を実行するように、``fn(_) -> Lesson.sleep_rand(1000) end``と記載できます。
 
+これらを組み合わせて、以下の様に``sleep_rand(1000)``を10回繰り返す処理を実行できます。
+
+```
+$ iex -S mix
+Erlang/OTP 22 [erts-10.4] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [hipe]
+
+Interactive Elixir (1.8.2) - press Ctrl+C to exit (type h() ENTER for help)
+iex(1)> Enum.map(1..10, fn(_) -> Lesson.sleep_rand(1000) end)
+[743, 180, 649, 869, 990, 147, 720, 353, 324, 69]
+iex(2)> Enum.map(1..10, fn(_) -> Lesson.sleep_rand(1000) end)
+[233, 474, 368, 626, 66, 347, 778, 269, 625, 412]
+iex(3)> Enum.map(1..10, fn(_) -> Lesson.sleep_rand(1000) end)
+[38, 862, 301, 257, 896, 921, 139, 944, 572, 557]
+iex(4)>
+```
