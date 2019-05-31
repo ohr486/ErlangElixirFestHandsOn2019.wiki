@@ -97,3 +97,16 @@ You can use "mix" to compile it, test it, and more:
 Run "mix help" for more commands.
 $
 ```
+
+プロジェクトの設定をロードして起動するには、作成したプロジェクトのディレクトリに移動して``iex -S mix``とします。
+
+```
+$ cd lesson
+$ iex -S mix
+Erlang/OTP 22 [erts-10.4] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [hipe]
+
+Compiling 1 file (.ex)
+Generated lesson app
+Interactive Elixir (1.8.2) - press Ctrl+C to exit (type h() ENTER for help)
+iex(1)>
+```
