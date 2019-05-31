@@ -1,4 +1,4 @@
-## x-1. Task.async と Task.await
+## 7-1. Task.async と Task.await
 
 バックグラウンド(のプロセス)で、処理を走らせたいときは、[Taskモジュール](https://hexdocs.pm/elixir/Task.html)を利用します。
 
@@ -6,8 +6,3 @@
 
 ``Task.async``の結果を取得するには、``Task.await(タスクディスクリプタ)``とすることで取得できます。
 
-## x-2. 無名関数
-
-Elixirは関数を値として利用することができます。
-
-``fn(引数) -> 実行したい処理 end``とすることで、関数を表現できます。例えば、引数を２倍する関数を表すと、``fn(x) -> 2 * x end``となります。
