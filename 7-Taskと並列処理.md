@@ -6,3 +6,23 @@
 
 ``Task.async``の結果を取得するには、``Task.await(タスクディスクリプタ)``とすることで取得できます。
 
+## 7-2. sleep_randのバックグラウンド処理
+
+``sleep_rand(1000)``をバックグラウンドで実行させるには、``Task``を使って、以下の様に処理を行います。
+
+```
+$ iex -S mix
+Erlang/OTP 22 [erts-10.4] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1] [hipe]
+
+Compiling 1 file (.ex)
+Interactive Elixir (1.8.2) - press Ctrl+C to exit (type h() ENTER for help)
+iex(1)> d = Task.async(Lesson, :sleep_rand, [1000])
+%Task{
+  owner: #PID<0.145.0>,
+  pid: #PID<0.147.0>,
+  ref: #Reference<0.1889847915.1488977922.160408>
+}
+iex(2)> Task.await(d)
+329
+iex(3)>
+```
