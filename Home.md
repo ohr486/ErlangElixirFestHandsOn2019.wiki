@@ -12,6 +12,8 @@
 
 (6) (1)の処理を10000回、並行に実行する
 
+(7) (2)〜(6)の実行時間を比較する
+
 ## ハンズオンの手順
 
 [環境構築](https://github.com/ohr486/ErlangElixirFestHandsOn2019/wiki/1-%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89)
@@ -27,3 +29,5 @@
 [Enumと繰り返し処理](https://github.com/ohr486/ErlangElixirFestHandsOn2019/wiki/6-Enum%E3%81%A8%E7%B9%B0%E3%82%8A%E8%BF%94%E3%81%97%E5%87%A6%E7%90%86)
 
 [Taskと並列処理](https://github.com/ohr486/ErlangElixirFestHandsOn2019/wiki/7-Task%E3%81%A8%E4%B8%A6%E5%88%97%E5%87%A6%E7%90%86)
+
+[まとめ](https://github.com/ohr486/ErlangElixirFestHandsOn2019/wiki/8-%E3%81%BE%E3%81%A8%E3%82%81)
