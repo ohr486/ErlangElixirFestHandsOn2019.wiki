@@ -28,6 +28,6 @@
 
 [Enumと繰り返し処理](https://github.com/ohr486/ErlangElixirFestHandsOn2019/wiki/6-Enum%E3%81%A8%E7%B9%B0%E3%82%8A%E8%BF%94%E3%81%97%E5%87%A6%E7%90%86)
 
-[Taskと並行処理]()
+[Taskと並行処理](https://github.com/ohr486/ErlangElixirFestHandsOn2019/wiki/7-Task%E3%81%A8%E4%B8%A6%E8%A1%8C%E5%87%A6%E7%90%86)
 
 [まとめ](https://github.com/ohr486/ErlangElixirFestHandsOn2019/wiki/8-%E3%81%BE%E3%81%A8%E3%82%81)
